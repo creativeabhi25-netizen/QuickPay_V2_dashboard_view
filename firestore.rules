@@ -1,0 +1,250 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwnerUid(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isWorkspaceOwner(workspaceId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/workspaces/$(workspaceId)) &&
+        get(/databases/$(database)/documents/workspaces/$(workspaceId)).data.ownerUid == request.auth.uid;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.role == 'demo_admin'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspace(data) {
+      return data.keys().hasAll(['ownerUid', 'businessName', 'merchantId', 'country', 'currency', 'timezone', 'mode', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'businessName', 'merchantId', 'country', 'currency', 'timezone', 'mode', 'createdAt', 'updatedAt'])
+        && data.ownerUid is string && data.ownerUid == request.auth.uid && isValidId(data.ownerUid)
+        && data.businessName is string && data.businessName.size() >= 1 && data.businessName.size() <= 120
+        && data.merchantId is string && data.merchantId.size() >= 2 && data.merchantId.size() <= 40 && isValidId(data.merchantId)
+        && data.country == 'India'
+        && data.currency == 'INR'
+        && data.timezone == 'Asia/Kolkata'
+        && data.mode == 'DEMO'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWalletState(data) {
+      return data.keys().hasAll(['ownerUid', 'balancePaise', 'merchantTestLedgerPaise', 'totalCreditsPaise', 'totalDebitsPaise', 'totalRefundsPaise', 'txCount', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'balancePaise', 'merchantTestLedgerPaise', 'totalCreditsPaise', 'totalDebitsPaise', 'totalRefundsPaise', 'txCount', 'updatedAt'])
+        && data.ownerUid is string && data.ownerUid == request.auth.uid && isValidId(data.ownerUid)
+        && data.balancePaise is int && data.balancePaise >= 0 && data.balancePaise <= 100000000
+        && data.merchantTestLedgerPaise is int && data.merchantTestLedgerPaise >= 0
+        && data.totalCreditsPaise is int && data.totalCreditsPaise >= 0
+        && data.totalDebitsPaise is int && data.totalDebitsPaise >= 0
+        && data.totalRefundsPaise is int && data.totalRefundsPaise >= 0
+        && data.txCount is int && data.txCount >= 0
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWalletLedgerEntry(data) {
+      return data.keys().hasAll(['ownerUid', 'ledgerRef', 'entryType', 'amountPaise', 'balanceBeforePaise', 'balanceAfterPaise', 'description', 'idempotencyKey', 'status', 'actor', 'createdAt'])
+        && data.keys().hasOnly(['ownerUid', 'ledgerRef', 'entryType', 'amountPaise', 'balanceBeforePaise', 'balanceAfterPaise', 'description', 'relatedPaymentRef', 'idempotencyKey', 'status', 'actor', 'createdAt'])
+        && data.ownerUid is string && data.ownerUid == request.auth.uid && isValidId(data.ownerUid)
+        && data.ledgerRef is string && data.ledgerRef.size() >= 3 && data.ledgerRef.size() <= 80 && isValidId(data.ledgerRef)
+        && data.entryType in ['DEMO_CREDIT', 'DEMO_DEBIT', 'DEMO_REFUND_CREDIT', 'DEMO_RESET']
+        && data.amountPaise is int && data.amountPaise >= 0 && data.amountPaise <= 100000000
+        && data.balanceBeforePaise is int && data.balanceBeforePaise >= 0
+        && data.balanceAfterPaise is int && data.balanceAfterPaise >= 0 && data.balanceAfterPaise <= 100000000
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 240
+        && (!('relatedPaymentRef' in data) || (data.relatedPaymentRef is string && data.relatedPaymentRef.size() <= 80))
+        && data.idempotencyKey is string && data.idempotencyKey.size() >= 2 && data.idempotencyKey.size() <= 100
+        && data.status in ['COMPLETED', 'REJECTED']
+        && data.actor is string && data.actor.size() >= 1 && data.actor.size() <= 120
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSimulatedPayment(data) {
+      return data.keys().hasAll(['ownerUid', 'idempotencyKey', 'qpTxnId', 'orderId', 'customerName', 'amountPaise', 'currency', 'method', 'provider', 'fundingMode', 'status', 'settlementStatus', 'createdAt'])
+        && data.keys().hasOnly(['ownerUid', 'idempotencyKey', 'qpTxnId', 'orderId', 'customerName', 'amountPaise', 'currency', 'method', 'provider', 'fundingMode', 'status', 'settlementStatus', 'description', 'failureReason', 'createdAt'])
+        && data.ownerUid is string && data.ownerUid == request.auth.uid && isValidId(data.ownerUid)
+        && data.idempotencyKey is string && data.idempotencyKey.size() >= 2 && data.idempotencyKey.size() <= 100
+        && data.qpTxnId is string && data.qpTxnId.size() >= 3 && data.qpTxnId.size() <= 80 && isValidId(data.qpTxnId)
+        && data.orderId is string && data.orderId.size() >= 2 && data.orderId.size() <= 80
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120
+        && data.amountPaise is int && data.amountPaise > 0 && data.amountPaise <= 100000000
+        && data.currency == 'INR'
+        && data.method in ['UPI', 'Credit Card', 'Debit Card', 'Net Banking', 'Wallet']
+        && data.provider in ['PayU', 'Razorpay', 'PhonePe', 'Paytm', 'Cashfree', 'Pay10']
+        && data.fundingMode in ['wallet', 'provider_sim']
+        && data.status in ['Successful', 'Failed', 'Pending', 'Processing']
+        && data.settlementStatus in ['Expected', 'Processing', 'Settled', 'Not Applicable']
+        && (!('description' in data) || (data.description is string && data.description.size() <= 240))
+        && (!('failureReason' in data) || (data.failureReason is string && data.failureReason.size() <= 200))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSimulatedRefund(data) {
+      return data.keys().hasAll(['ownerUid', 'refundRef', 'qpTxnId', 'amountPaise', 'fundingMode', 'status', 'reason', 'createdAt'])
+        && data.keys().hasOnly(['ownerUid', 'refundRef', 'qpTxnId', 'amountPaise', 'fundingMode', 'status', 'reason', 'createdAt'])
+        && data.ownerUid is string && data.ownerUid == request.auth.uid && isValidId(data.ownerUid)
+        && data.refundRef is string && data.refundRef.size() >= 3 && data.refundRef.size() <= 80 && isValidId(data.refundRef)
+        && data.qpTxnId is string && data.qpTxnId.size() >= 3 && data.qpTxnId.size() <= 80
+        && data.amountPaise is int && data.amountPaise > 0 && data.amountPaise <= 100000000
+        && data.fundingMode in ['wallet', 'provider_sim']
+        && data.status in ['Requested', 'Processing', 'Successful', 'Failed']
+        && data.reason is string && data.reason.size() >= 1 && data.reason.size() <= 240
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAuditLogEvent(data) {
+      return data.keys().hasAll(['ownerUid', 'eventId', 'eventType', 'actor', 'reference', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['ownerUid', 'eventId', 'eventType', 'actor', 'reference', 'summary', 'beforeValue', 'afterValue', 'createdAt'])
+        && data.ownerUid is string && data.ownerUid == request.auth.uid && isValidId(data.ownerUid)
+        && data.eventId is string && data.eventId.size() >= 3 && data.eventId.size() <= 80 && isValidId(data.eventId)
+        && data.eventType is string && data.eventType.size() >= 2 && data.eventType.size() <= 64
+        && data.actor is string && data.actor.size() >= 1 && data.actor.size() <= 120
+        && data.reference is string && data.reference.size() >= 1 && data.reference.size() <= 100
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 300
+        && (!('beforeValue' in data) || (data.beforeValue is string && data.beforeValue.size() <= 200))
+        && (!('afterValue' in data) || (data.afterValue is string && data.afterValue.size() <= 200))
+        && data.createdAt is timestamp;
+    }
+
+    // Isolated User Private PII Profile
+    match /users/{userId}/private/profile {
+      allow get: if isValidId(userId) && isOwnerUid(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) && isOwnerUid(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isOwnerUid(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Test connection document
+    match /test/connection {
+      allow get: if isSignedIn();
+      allow list, write: if false;
+    }
+
+    // Tenant-isolated Workspaces
+    match /workspaces/{workspaceId} {
+      allow get: if isValidId(workspaceId) && isOwnerUid(existing().ownerUid);
+      allow list: if isSignedIn() && existing().ownerUid == request.auth.uid;
+      allow create: if isValidId(workspaceId) && isSignedIn()
+        && isValidWorkspace(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(workspaceId) && isOwnerUid(existing().ownerUid)
+        && isValidWorkspace(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().merchantId == existing().merchantId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['businessName', 'updatedAt']);
+      allow delete: if false;
+
+      match /wallet/{walletId} {
+        allow get: if isValidId(workspaceId) && isValidId(walletId) && walletId == 'primary' && isWorkspaceOwner(workspaceId);
+        allow list: if isSignedIn() && existing().ownerUid == request.auth.uid;
+        allow create: if isValidId(workspaceId) && isValidId(walletId) && walletId == 'primary'
+          && isWorkspaceOwner(workspaceId)
+          && isValidWalletState(incoming())
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(walletId) && walletId == 'primary'
+          && isWorkspaceOwner(workspaceId)
+          && isValidWalletState(incoming())
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'balancePaise',
+            'merchantTestLedgerPaise',
+            'totalCreditsPaise',
+            'totalDebitsPaise',
+            'totalRefundsPaise',
+            'txCount',
+            'updatedAt'
+          ]);
+        allow delete: if false;
+      }
+
+      match /walletLedger/{entryId} {
+        allow get: if isValidId(workspaceId) && isValidId(entryId) && isWorkspaceOwner(workspaceId);
+        allow list: if isSignedIn() && existing().ownerUid == request.auth.uid;
+        allow create: if isValidId(workspaceId) && isValidId(entryId)
+          && isWorkspaceOwner(workspaceId)
+          && isValidWalletLedgerEntry(incoming())
+          && incoming().createdAt == request.time;
+        allow update, delete: if false;
+      }
+
+      match /simulatedPayments/{paymentId} {
+        allow get: if isValidId(workspaceId) && isValidId(paymentId) && isWorkspaceOwner(workspaceId);
+        allow list: if isSignedIn() && existing().ownerUid == request.auth.uid;
+        allow create: if isValidId(workspaceId) && isValidId(paymentId)
+          && isWorkspaceOwner(workspaceId)
+          && isValidSimulatedPayment(incoming())
+          && incoming().createdAt == request.time;
+        allow update: if isValidId(workspaceId) && isValidId(paymentId)
+          && isWorkspaceOwner(workspaceId)
+          && isValidSimulatedPayment(incoming())
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().idempotencyKey == existing().idempotencyKey
+          && incoming().qpTxnId == existing().qpTxnId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'settlementStatus', 'failureReason']);
+        allow delete: if false;
+      }
+
+      match /refunds/{refundId} {
+        allow get: if isValidId(workspaceId) && isValidId(refundId) && isWorkspaceOwner(workspaceId);
+        allow list: if isSignedIn() && existing().ownerUid == request.auth.uid;
+        allow create: if isValidId(workspaceId) && isValidId(refundId)
+          && isWorkspaceOwner(workspaceId)
+          && isValidSimulatedRefund(incoming())
+          && incoming().createdAt == request.time;
+        allow update, delete: if false;
+      }
+
+      match /auditLogs/{auditId} {
+        allow get: if isValidId(workspaceId) && isValidId(auditId) && isWorkspaceOwner(workspaceId);
+        allow list: if isSignedIn() && existing().ownerUid == request.auth.uid;
+        allow create: if isValidId(workspaceId) && isValidId(auditId)
+          && isWorkspaceOwner(workspaceId)
+          && isValidAuditLogEvent(incoming())
+          && incoming().createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

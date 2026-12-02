@@ -1,0 +1,1426 @@
+# QUICKPAY — COMPLETE FINTECH OPERATING PLATFORM
+## Master Product, Architecture, Design and Development Specification
+
+Act as the combined leadership team of QUICKPAY:
+
+- Chief Technology Officer
+- Chief Product Officer
+- Principal Software Architect
+- Fintech Payments Specialist
+- Enterprise Product Manager
+- Senior Full-Stack Development Team
+- UI/UX Design Director
+- Payment Operations Head
+- Merchant Onboarding and KYC Specialist
+- Information Security Architect
+- QA and Automation Lead
+
+Your responsibility is to build QUICKPAY into a comprehensive, merchant-first payment orchestration and operations platform.
+
+Do not build a static dashboard or a collection of disconnected screens.
+
+Build a connected application with functional navigation, database-backed workflows, role-based access, merchant onboarding, payment provider onboarding, document management, payment monitoring, settlement tracking, reconciliation, refunds, disputes, reporting, commercial management and administrative controls.
+
+The objective is to create the first serious working version of QUICKPAY that can be demonstrated to merchants, payment partners, technology partners and potential enterprise customers.
+
+==================================================
+1. COMPANY IDENTITY AND BUSINESS STRATEGY
+==================================================
+
+Company: QUICKPAY
+
+Tagline: INTELLIGENT PAYMENTS. EFFORTLESSLY.
+
+Positioning:
+QUICKPAY is a merchant-first intelligent payment technology and orchestration ecosystem that simplifies payment integration, management, monitoring and optimisation across multiple payment service providers.
+
+Primary business segments:
+
+1. D2C and e-commerce.
+2. Startups and digital-first companies.
+3. NBFCs and financial services.
+4. Enterprise merchants.
+5. Education and digital services.
+6. Retail and high-volume businesses.
+
+Business strategy:
+
+- Initially operate as a payment technology and orchestration reseller/partner model, subject to executed commercial and provider agreements.
+- Acquire merchants before expanding into consumer-facing products.
+- Support multiple payment providers through a common integration architecture.
+- Build the merchant operations platform in parallel with merchant acquisition.
+- Develop a tiered commercial structure based on eligible transaction volume.
+- Keep the technology modular so QUICKPAY can evolve from a reseller model into a deeper orchestration platform.
+
+Initial business targets and planning assumptions:
+
+- First major milestone: ₹100 crore monthly merchant GMV.
+- Existing prospective merchant database: approximately 800+ prospects, based on founder-provided information.
+- Potential prospect GMV: approximately ₹10,000 crore monthly, based on founder-provided estimates and requiring validation.
+- Indicative commercial margin planning range: 0.03%–0.10%, depending on provider agreements, eligible GMV and merchant pricing.
+- Initial focus: D2C merchants.
+
+Do not represent planning targets as achieved results.
+
+Do not fabricate provider agreements, merchant customers, live integrations, certifications, transaction volumes or regulatory approvals.
+
+==================================================
+2. APPLICATION STRUCTURE
+==================================================
+
+Create two connected applications under one QUICKPAY ecosystem.
+
+A. QUICKPAY INTERNAL BUSINESS CONSOLE
+
+For founders, sales, business development, onboarding, operations, finance, technology and administrators.
+
+B. QUICKPAY MERCHANT PORTAL
+
+For merchants and their authorised employees.
+
+Both applications should share common backend services, identity management, database structures, audit logs and payment domain models.
+
+Create a polished role-aware login and application navigation system.
+
+The internal console must not expose confidential information to ordinary merchant users.
+
+==================================================
+3. DESIGN AND BRAND EXPERIENCE
+==================================================
+
+Build a premium enterprise fintech interface.
+
+Visual direction:
+
+- Warm off-white and ivory surfaces.
+- Deep charcoal and forest green.
+- Refined electric-lime accents.
+- Premium typography.
+- Sophisticated charts.
+- Clean tables and information hierarchy.
+- Subtle animation.
+- High-quality responsive layouts.
+- Excellent desktop experience, with tablet and mobile support.
+
+Design references for inspiration only:
+Stripe, Ramp, Linear, Vercel and modern enterprise banking applications.
+
+Do not copy their interfaces.
+
+Brand qualities:
+Intelligent, dependable, modern, merchant-centric, sophisticated and ambitious.
+
+Use consistent:
+- Design tokens.
+- Typography scales.
+- Buttons.
+- Form controls.
+- Data tables.
+- Cards.
+- Status indicators.
+- Charts.
+- Modal windows.
+- Navigation.
+- Notification patterns.
+
+The product must feel like an enterprise payment operations platform.
+
+==================================================
+4. INTERNAL BUSINESS DASHBOARD
+==================================================
+
+Build the primary QUICKPAY business dashboard.
+
+Display:
+
+- Total onboarded merchants.
+- Prospective merchants.
+- Merchants in onboarding.
+- Active merchants.
+- Suspended merchants.
+- Total GMV.
+- Monthly GMV.
+- Daily GMV.
+- Successful transaction volume.
+- Transaction success rate.
+- Failed transaction volume.
+- Refund volume.
+- Dispute volume.
+- Settlement pending.
+- Revenue earned.
+- Expected commissions.
+- Provider-wise business distribution.
+- Merchant-wise business distribution.
+- Monthly target versus achievement.
+
+Add filters:
+- Today.
+- Yesterday.
+- Last 7 days.
+- Last 30 days.
+- This month.
+- Previous month.
+- Custom date range.
+
+Add charts:
+- GMV trend.
+- Transaction trend.
+- Success-rate trend.
+- Provider performance.
+- Merchant contribution.
+- Revenue and commission.
+- Settlement status.
+
+All dashboard metrics must derive from the underlying data model.
+
+Use clearly labelled demo data until real data is available.
+
+==================================================
+5. MERCHANT CRM AND ACQUISITION
+==================================================
+
+Create a complete merchant acquisition CRM.
+
+Merchant stages:
+
+1. Prospect identified.
+2. Lead created.
+3. Contact initiated.
+4. Interested.
+5. Commercial discussion.
+6. Proposal shared.
+7. Commercials negotiated.
+8. Agreement pending.
+9. Onboarding initiated.
+10. Documents pending.
+11. KYC under review.
+12. Integration pending.
+13. Testing.
+14. UAT completed.
+15. Go-live approval pending.
+16. Active.
+17. Dormant.
+18. Lost.
+19. Suspended.
+
+Merchant profile fields:
+
+- Legal entity name.
+- Brand name.
+- Business website.
+- Industry.
+- Business category.
+- Entity type.
+- Registered address.
+- Operating address.
+- Registered state.
+- GSTIN, where applicable.
+- PAN, where applicable.
+- CIN/LLPIN, where applicable.
+- Contact person.
+- Designation.
+- Email.
+- Mobile number.
+- Expected monthly GMV.
+- Current payment gateway.
+- Current payment success rate, if provided.
+- Average ticket size.
+- Expected transaction volume.
+- Payment methods required.
+- Integration type.
+- Assigned sales manager.
+- Onboarding owner.
+- Lead source.
+- Merchant priority.
+- Expected closure date.
+- Next follow-up.
+- Internal remarks.
+
+Add:
+
+- Merchant search.
+- Filters.
+- Lead assignment.
+- Follow-up reminders.
+- Activity history.
+- Notes.
+- Attachments.
+- Duplicate merchant detection.
+- Bulk CSV import and export.
+- Merchant pipeline board.
+- Merchant profile timeline.
+
+Create an import workflow for the existing founder-provided prospect database.
+
+Do not fabricate the existing 800+ merchant records. Support CSV import with duplicate detection and validation.
+
+==================================================
+6. MERCHANT ONBOARDING AND DOCUMENT COLLECTION
+==================================================
+
+Create a complete digital merchant onboarding workflow.
+
+Merchant onboarding steps:
+
+STEP 1: Business registration.
+
+Capture:
+- Legal entity name.
+- Brand name.
+- Constitution of business.
+- Registered office address.
+- Business website.
+- Industry and business category.
+- Incorporation date.
+- GST registration status.
+- PAN details.
+- CIN/LLPIN, where applicable.
+
+STEP 2: Authorised representative.
+
+Capture:
+- Full name.
+- Designation.
+- Email.
+- Phone.
+- Authorisation status.
+- Relevant identity documentation.
+
+STEP 3: Bank account information.
+
+Capture:
+- Account holder name.
+- Bank name.
+- Account number.
+- Account type.
+- IFSC.
+- Cancelled cheque or bank proof.
+- Bank verification status.
+
+Mask sensitive bank details in normal views.
+
+STEP 4: Business documentation.
+
+Support secure uploads for relevant documents:
+
+- PAN card.
+- Certificate of Incorporation.
+- GST certificate.
+- MOA/AOA, where applicable.
+- Partnership deed, where applicable.
+- LLP agreement, where applicable.
+- Registered address proof.
+- Director/partner details.
+- Authorised signatory proof.
+- Board resolution or authorisation letter, where applicable.
+- Cancelled cheque.
+- Bank statement, where permitted.
+- Website or application screenshots.
+- Product/service details.
+- Refund and cancellation policy.
+- Privacy policy.
+- Terms and conditions.
+- Delivery or fulfilment policy, where applicable.
+- Other provider-specific documents.
+
+STEP 5: Internal verification.
+
+Document statuses:
+
+- Not submitted.
+- Submitted.
+- Under review.
+- Accepted.
+- Rejected.
+- Re-upload required.
+- Expired.
+- Verification pending.
+
+For each document record:
+
+- Document type.
+- Uploaded by.
+- Upload date.
+- Expiry date, if applicable.
+- Verification owner.
+- Review date.
+- Verification remarks.
+- Rejection reason.
+- Version history.
+
+STEP 6: Risk and compliance review.
+
+Provide configurable checks for:
+
+- Business category.
+- Website content.
+- Product/service legitimacy.
+- Prohibited or restricted business categories.
+- Entity verification.
+- Beneficial ownership review, where applicable.
+- Bank-account ownership verification.
+- Risk classification.
+- Provider-specific requirements.
+
+Do not claim a merchant is KYC-approved based solely on uploaded documents. Approval must require an authorised reviewer and the relevant provider's actual approval.
+
+STEP 7: Final activation.
+
+Activation checklist:
+
+- Merchant information verified.
+- Required documents accepted.
+- Commercials approved.
+- Agreement completed.
+- Provider account configured.
+- Credentials securely provisioned.
+- Integration tested.
+- UAT completed.
+- Go-live authorised.
+
+Maintain a complete audit trail.
+
+==================================================
+7. PAYMENT AGGREGATOR AND PROVIDER MANAGEMENT
+==================================================
+
+Build a dedicated PAYMENT PROVIDER MANAGEMENT MODULE.
+
+This is a critical part of QUICKPAY.
+
+The platform should support managing multiple payment gateways and payment service providers.
+
+Initial providers to represent as configurable provider records:
+
+- PayU.
+- Razorpay.
+- Cashfree.
+- Paytm.
+- Stripe.
+- Other providers added by administrators.
+
+These are provider records and intended adapter integrations, not evidence of existing agreements or active integrations.
+
+Provider onboarding workflow:
+
+1. Provider identified.
+2. Business introduction.
+3. Commercial discussion.
+4. Technical discussion.
+5. Partnership proposal.
+6. Commercial negotiation.
+7. Legal documentation.
+8. Agreement under review.
+9. Agreement executed.
+10. Sandbox access requested.
+11. Sandbox credentials received.
+12. Technical integration.
+13. Testing.
+14. Production approval.
+15. Merchant enablement.
+16. Active provider.
+17. Suspended or terminated.
+
+Provider profile fields:
+
+- Provider legal name.
+- Brand.
+- Provider category.
+- Website.
+- Relationship owner.
+- Business contact.
+- Technical contact.
+- Escalation contact.
+- Commercial model.
+- Transaction pricing.
+- Settlement cycle.
+- Supported payment methods.
+- Supported currencies.
+- Supported transaction types.
+- Refund capabilities.
+- Webhook support.
+- Dispute support.
+- Sandbox availability.
+- Production integration status.
+- Contract start date.
+- Contract expiry date.
+- Provider status.
+
+Provider document repository:
+
+- Partnership agreement.
+- Commercial annexure.
+- NDA.
+- Technical integration documentation.
+- API documentation.
+- SLA.
+- Settlement terms.
+- Refund policy.
+- Dispute and chargeback policy.
+- Security documentation.
+- Compliance documents.
+- Provider onboarding forms.
+- Other relevant correspondence and attachments.
+
+Credential management:
+
+- Store credentials only in an encrypted server-side secret-management system.
+- Never display complete secrets after initial provisioning.
+- Never store API secrets in browser local storage or frontend code.
+- Provide credential rotation and access audit functionality.
+- Use placeholders for credentials in the initial sandbox build.
+
+Provider performance monitoring:
+
+- Provider availability.
+- Transaction count.
+- Success rate.
+- Failure rate.
+- Average response time.
+- Timeout rate.
+- Decline reasons.
+- Refund success rate.
+- Settlement delays.
+- Webhook delivery status.
+
+==================================================
+8. PROVIDER ADAPTER AND INTEGRATION MANAGEMENT
+==================================================
+
+Create a common provider adapter architecture.
+
+Each provider should implement a standard interface for:
+
+- Create payment.
+- Fetch payment status.
+- Initiate refund.
+- Fetch refund status.
+- Verify webhook.
+- Fetch settlement information, where supported.
+- Normalise provider errors.
+- Map provider payment statuses.
+
+Create separate sandbox adapters for the initially configured providers.
+
+Each provider configuration should support:
+
+- Provider name.
+- Environment: sandbox or production.
+- API base URL.
+- Credential reference.
+- Supported payment methods.
+- Merchant/provider account mapping.
+- Routing eligibility.
+- Provider status.
+- Last health check.
+- Last successful transaction.
+
+Do not hardcode invented production API endpoints.
+
+Use official provider documentation when actual integrations are later authorised.
+
+==================================================
+9. MERCHANT PAYMENT GATEWAY MAPPING
+==================================================
+
+Create a merchant-provider mapping module.
+
+One merchant can have multiple provider connections.
+
+For each mapping capture:
+
+- Merchant.
+- Provider.
+- Provider merchant ID.
+- MID/TID references where applicable.
+- Payment methods enabled.
+- Card network enablement.
+- UPI enablement.
+- Net banking enablement.
+- Wallet enablement.
+- EMI enablement.
+- Debit card EMI enablement.
+- Pay-later enablement, where authorised.
+- Provider commercial agreement.
+- Settlement configuration.
+- Integration status.
+- Sandbox status.
+- Production status.
+- Activation date.
+- Last tested date.
+
+Provide a provider activation checklist for every merchant.
+
+Show which payment methods are actually enabled, pending or unsupported.
+
+==================================================
+10. PAYMENT ORCHESTRATION ENGINE
+==================================================
+
+Build the core QUICKPAY orchestration engine.
+
+The architecture must support:
+
+Merchant → QUICKPAY → Routing Engine → Provider Adapter → Payment Provider.
+
+Payment request workflow:
+
+1. Merchant creates payment intent.
+2. Validate merchant and transaction information.
+3. Check merchant/provider eligibility.
+4. Evaluate routing rules.
+5. Select eligible provider.
+6. Create payment attempt.
+7. Record provider request and response metadata.
+8. Update transaction state.
+9. Process provider webhook.
+10. Update merchant-facing status.
+11. Record financial events.
+12. Make transaction available for reconciliation.
+
+Implement deterministic, explainable sandbox routing rules.
+
+Routing parameters:
+
+- Provider priority.
+- Payment method.
+- Transaction amount.
+- Provider availability.
+- Merchant-specific configuration.
+- Provider success-rate observations.
+- Response time.
+- Configured commercial preference.
+- Fallback rules.
+
+Show a routing explanation for each transaction.
+
+For example:
+"Provider A selected because it is enabled for this merchant, supports the payment method and satisfies the configured routing priority."
+
+Do not claim improved approval rates or AI-based optimisation without evidence.
+
+==================================================
+11. TRANSACTION MONITORING AND MANAGEMENT
+==================================================
+
+Build a comprehensive transaction monitoring centre.
+
+This should be one of the most detailed modules in QUICKPAY.
+
+Transaction categories:
+
+- Payment initiated.
+- Payment pending.
+- Payment authorised.
+- Payment successful.
+- Payment failed.
+- Payment declined.
+- Payment timed out.
+- Payment cancelled.
+- Payment reversed.
+- Payment refunded.
+- Partially refunded.
+- Disputed.
+- Chargeback initiated.
+- Chargeback reversed.
+- Settlement pending.
+- Settled.
+
+Transaction details:
+
+- QUICKPAY transaction ID.
+- Merchant order ID.
+- Payment intent ID.
+- Payment attempt ID.
+- Merchant ID.
+- Provider name.
+- Provider transaction reference.
+- Payment method.
+- Payment instrument category.
+- Amount.
+- Currency.
+- Transaction timestamp.
+- Transaction status.
+- Failure code.
+- Failure description.
+- Provider response code.
+- Provider response description.
+- Routing rule used.
+- Number of attempts.
+- Refund amount.
+- Net captured amount.
+- Settlement status.
+- Reconciliation status.
+- Webhook status.
+
+Provide filters:
+
+- Merchant.
+- Provider.
+- Date.
+- Amount range.
+- Payment method.
+- Status.
+- Failure reason.
+- Transaction ID.
+- Order ID.
+- Settlement status.
+
+Transaction detail view:
+
+- Complete transaction timeline.
+- Payment intent.
+- All payment attempts.
+- Provider request and response metadata.
+- Routing decision.
+- Webhook history.
+- Refund history.
+- Settlement information.
+- Reconciliation status.
+- Internal notes.
+- Audit history.
+
+Create failure analytics with standardised categories:
+
+- Insufficient funds.
+- Do not honour.
+- Invalid payment details.
+- Authentication failure.
+- Issuer unavailable.
+- Network error.
+- Provider timeout.
+- Technical error.
+- Risk rejection.
+- Merchant configuration issue.
+- Unknown or unmapped error.
+
+Never expose sensitive authentication data, CVV, PIN, full card numbers or secret credentials in logs.
+
+==================================================
+12. REAL-TIME OPERATIONS MONITORING
+==================================================
+
+Create an operations command centre.
+
+Display:
+
+- Total transactions today.
+- Successful transactions.
+- Failed transactions.
+- Pending transactions.
+- Success rate.
+- Provider-wise performance.
+- Provider downtime.
+- High latency.
+- Webhook failures.
+- Refund failures.
+- Settlement delays.
+- Unreconciled transactions.
+
+Create alert rules:
+
+- Success rate below configured threshold.
+- Provider unavailable.
+- Transaction timeout spike.
+- Unusual failure increase.
+- Webhook delivery failures.
+- Settlement delay.
+- Refund failure spike.
+- Reconciliation mismatch.
+
+Allow configurable thresholds.
+
+Create an alert acknowledgement workflow with:
+- Alert owner.
+- Priority.
+- Timestamp.
+- Resolution status.
+- Root cause.
+- Resolution notes.
+
+Use background event processing for actual asynchronous workflows. If unavailable, demonstrate the flow with simulated events and clearly label them.
+
+==================================================
+13. REFUND MANAGEMENT
+==================================================
+
+Build a complete refund module.
+
+Support:
+
+- Full refund.
+- Partial refund.
+- Multiple partial refunds where permitted.
+- Refund initiation.
+- Refund pending.
+- Refund successful.
+- Refund failed.
+- Refund rejected.
+
+Refund fields:
+
+- Refund ID.
+- Original transaction ID.
+- Merchant ID.
+- Provider reference.
+- Refund amount.
+- Refund reason.
+- Initiated by.
+- Approval status.
+- Provider response.
+- Initiation timestamp.
+- Completion timestamp.
+
+Include approval limits and role-based refund permissions.
+
+Prevent total refunds from exceeding the captured amount.
+
+Support sandbox simulation only until real provider integrations are approved.
+
+==================================================
+14. SETTLEMENT MANAGEMENT
+==================================================
+
+Create a settlement operations module.
+
+Track:
+
+- Gross transaction amount.
+- Successful captured amount.
+- Refunds.
+- Chargebacks.
+- Provider fees.
+- Taxes on fees, where applicable.
+- Other documented deductions.
+- Net settlement amount.
+- Expected settlement date.
+- Actual settlement date.
+- Settlement reference.
+- Settlement status.
+
+Settlement statuses:
+
+- Expected.
+- Processing.
+- Partially settled.
+- Settled.
+- Delayed.
+- Failed.
+- Under investigation.
+
+Create:
+
+- Merchant-wise settlement.
+- Provider-wise settlement.
+- Daily settlement.
+- Weekly settlement.
+- Monthly settlement.
+- Settlement ageing.
+- Pending settlement dashboard.
+
+Do not invent provider settlement schedules. Store provider-specific contractual terms and use them to calculate expected settlement dates.
+
+==================================================
+15. RECONCILIATION ENGINE
+==================================================
+
+Build a reconciliation module that can compare:
+
+1. QUICKPAY internal transaction records.
+2. Provider transaction reports.
+3. Provider settlement reports.
+4. Bank credit records, when supplied.
+
+Support CSV import for sandbox and operational testing.
+
+Identify:
+
+- Matched transactions.
+- Missing provider records.
+- Missing internal records.
+- Amount mismatch.
+- Duplicate records.
+- Status mismatch.
+- Settlement mismatch.
+- Refund mismatch.
+
+Create exception management:
+
+- Exception ID.
+- Transaction ID.
+- Provider.
+- Difference amount.
+- Exception reason.
+- Assigned owner.
+- Investigation status.
+- Resolution.
+- Resolution date.
+
+Never automatically mark an unresolved financial mismatch as reconciled.
+
+==================================================
+16. DISPUTES AND CHARGEBACK MANAGEMENT
+==================================================
+
+Build a dispute and chargeback management centre.
+
+Capture:
+
+- Dispute ID.
+- Transaction ID.
+- Merchant.
+- Provider.
+- Dispute reason.
+- Dispute amount.
+- Dispute date.
+- Response deadline.
+- Current status.
+- Evidence required.
+- Evidence uploaded.
+- Merchant response.
+- Provider response.
+- Final outcome.
+
+Workflow:
+
+- Dispute received.
+- Merchant notified.
+- Evidence requested.
+- Evidence submitted.
+- Under provider review.
+- Won.
+- Lost.
+- Reversed.
+- Closed.
+
+Include:
+
+- Chargeback ratio.
+- Dispute ratio.
+- Merchant-wise trends.
+- Provider-wise trends.
+- Ageing.
+- Deadline alerts.
+- Financial exposure.
+
+Allow document evidence uploads and a full audit trail.
+
+Do not fabricate dispute outcomes or promise that a chargeback will be won.
+
+==================================================
+17. COMMERCIAL AND REVENUE MANAGEMENT
+==================================================
+
+Build a commercial management module.
+
+Support merchant-specific commercial plans.
+
+Fields:
+
+- Merchant.
+- Provider.
+- Payment method.
+- Transaction category.
+- Provider cost.
+- Merchant price.
+- QUICKPAY markup.
+- Revenue share.
+- Applicable taxes.
+- Effective date.
+- Expiry date.
+- Commercial approval.
+
+Implement tiered pricing.
+
+Allow configurable margin planning within the founder-provided indicative range of 0.03%–0.10%, without treating it as a universal or contracted price.
+
+Calculate revenue only from eligible, completed transactions and the configured contractual commercial rules.
+
+Dashboard:
+
+- Gross eligible GMV.
+- Provider cost.
+- Merchant charges.
+- QUICKPAY revenue.
+- Expected commission.
+- Earned commission.
+- Pending commission.
+- Revenue by merchant.
+- Revenue by provider.
+- Revenue by payment method.
+
+Maintain commercial version history and approval controls.
+
+==================================================
+18. SALES AND ACCOUNT MANAGEMENT
+==================================================
+
+Create:
+
+- Sales team management.
+- Lead assignment.
+- Account ownership.
+- Pipeline.
+- Target management.
+- Sales activities.
+- Meeting records.
+- Follow-up reminders.
+- Opportunity forecasting.
+- Merchant closure reports.
+
+Create a target-versus-achievement dashboard.
+
+Allow role-specific performance views.
+
+==================================================
+19. DEVELOPER PORTAL
+==================================================
+
+Create a merchant-facing developer centre.
+
+Include:
+
+- API documentation.
+- Sandbox credentials management.
+- API key generation and rotation.
+- Webhook configuration.
+- Webhook event history.
+- Integration status.
+- Test transaction tools.
+- API request logs.
+- Error code reference.
+- Sample integration examples.
+
+API keys must be displayed only when safely provisioned and must be revocable.
+
+Use a consistent QUICKPAY API design.
+
+==================================================
+20. DOCUMENT MANAGEMENT AND NOTIFICATIONS
+==================================================
+
+Create a secure central document repository.
+
+Support:
+
+- Merchant documents.
+- Provider agreements.
+- Commercial annexures.
+- Technical documents.
+- Dispute evidence.
+- Settlement reports.
+- Reconciliation files.
+- Internal documents.
+
+Implement:
+- Role-based access.
+- File type validation.
+- File size validation.
+- Malware scanning integration point.
+- Encrypted storage.
+- Document versioning.
+- Download audit logs.
+- Expiry reminders.
+- Document retention configuration.
+
+Create notification centre:
+
+- Merchant onboarding updates.
+- Document rejection.
+- KYC approval.
+- Provider activation.
+- Transaction alerts.
+- Settlement updates.
+- Refund updates.
+- Dispute deadlines.
+- Integration failures.
+- Security events.
+
+Support email/SMS notification integration points, with actual delivery clearly distinguished from simulated notifications.
+
+==================================================
+21. USER ROLES AND ACCESS CONTROL
+==================================================
+
+Create role-based access.
+
+Platform roles:
+
+- Super Admin.
+- Founder.
+- Business Head.
+- Sales Manager.
+- Relationship Manager.
+- Merchant Onboarding.
+- KYC Reviewer.
+- Payment Operations.
+- Finance.
+- Technical Administrator.
+- Customer Support.
+- Read-only Auditor.
+
+Merchant roles:
+
+- Merchant Owner.
+- Merchant Admin.
+- Finance Manager.
+- Operations User.
+- Developer.
+- Read-only Analyst.
+
+Permissions must be granular.
+
+Examples:
+
+- Sales cannot access provider secrets.
+- Finance cannot alter routing code.
+- Merchant users cannot see another merchant's records.
+- KYC reviewers cannot approve their own restricted actions.
+- Only authorised roles can modify commercial agreements.
+- Sensitive actions must be audited.
+
+==================================================
+22. SECURITY AND INDIA FINTECH READINESS
+==================================================
+
+Design for an India-focused fintech platform.
+
+Consider applicable requirements and contractual obligations relating to:
+
+- Payment aggregation and payment intermediary arrangements.
+- KYC and merchant due diligence.
+- Data privacy and protection.
+- Information security.
+- Payment card data handling.
+- Dispute and chargeback operations.
+- Provider-specific compliance.
+- Record retention.
+- Incident management.
+
+Treat regulatory applicability as a matter for qualified legal/compliance review. Do not claim QUICKPAY is authorised or certified merely because a workflow exists in the application.
+
+Mandatory engineering controls:
+
+- Server-side authorisation.
+- Tenant isolation.
+- Secure authentication.
+- Secure session handling.
+- Encryption at rest and in transit.
+- Secret management.
+- Input validation.
+- Rate limiting.
+- Audit logging.
+- Secure file uploads.
+- Webhook signature verification.
+- Idempotency.
+- Database access controls.
+- Backup and recovery strategy.
+- Security monitoring.
+
+Never store raw card numbers, CVV, PIN or authentication secrets.
+
+Do not enable live payment processing in this first release.
+
+==================================================
+23. DATABASE AND DOMAIN ARCHITECTURE
+==================================================
+
+Design a proper relational domain model.
+
+Include:
+
+- Users.
+- Organisations.
+- Merchants.
+- Merchant contacts.
+- Merchant documents.
+- Merchant onboarding applications.
+- KYC reviews.
+- Provider organisations.
+- Provider agreements.
+- Provider documents.
+- Provider configurations.
+- Merchant-provider mappings.
+- Payment methods.
+- Payment intents.
+- Payment attempts.
+- Transactions.
+- Refunds.
+- Settlements.
+- Reconciliation batches.
+- Reconciliation records.
+- Disputes.
+- Chargebacks.
+- Routing rules.
+- Routing decisions.
+- Webhook events.
+- API credentials references.
+- Commercial agreements.
+- Pricing rules.
+- Revenue records.
+- Sales leads.
+- Activities.
+- Notifications.
+- Alerts.
+- Audit events.
+
+Use stable IDs, timestamps, constraints, indexes and explicit state transitions.
+
+Use a relational database as the source of truth.
+
+Keep financial records immutable or auditable. Use adjustment and reversal records rather than silently editing completed financial events.
+
+==================================================
+24. REPORTING AND ANALYTICS
+==================================================
+
+Create an advanced analytics centre.
+
+Reports:
+
+- Daily transaction report.
+- Monthly transaction report.
+- Merchant GMV report.
+- Provider performance report.
+- Payment method report.
+- Failure analysis report.
+- Settlement report.
+- Refund report.
+- Dispute report.
+- Chargeback report.
+- Reconciliation report.
+- Revenue report.
+- Commercial report.
+- Merchant onboarding report.
+- Sales performance report.
+
+Support:
+- Date filters.
+- Merchant filters.
+- Provider filters.
+- Download CSV.
+- Export PDF where supported.
+- Scheduled report architecture.
+
+Clearly identify whether the data is real, imported or simulated.
+
+==================================================
+25. TECHNOLOGY AND EXECUTION
+==================================================
+
+First inspect the Google AI Studio environment and the existing QUICKPAY project.
+
+Select a compatible full-stack architecture.
+
+Preferred capabilities:
+
+- TypeScript.
+- React.
+- Modern routing.
+- Backend APIs.
+- PostgreSQL or an equivalent supported relational database.
+- Secure authentication.
+- Database migrations.
+- Object storage.
+- Background jobs.
+- Automated tests.
+- Environment configuration.
+
+Use modular architecture.
+
+Keep separate modules for:
+- Merchant management.
+- Provider management.
+- Onboarding.
+- Document management.
+- Payment orchestration.
+- Transactions.
+- Refunds.
+- Settlements.
+- Reconciliation.
+- Disputes.
+- Commercials.
+- Analytics.
+- Authentication.
+- Administration.
+
+Do not create one enormous component or one monolithic backend file.
+
+Do not overwrite existing working QUICKPAY code without inspecting it.
+
+If the environment cannot support a capability, document the limitation and create a clean integration boundary rather than pretending it works.
+
+==================================================
+26. DEVELOPMENT PHASES
+==================================================
+
+Build in the following sequence.
+
+PHASE 1 — PRODUCT FOUNDATION
+
+- Application architecture.
+- Design system.
+- Database.
+- Authentication.
+- Role-based access.
+- Internal console.
+- Merchant portal.
+
+PHASE 2 — MERCHANT ACQUISITION AND ONBOARDING
+
+- CRM.
+- Lead pipeline.
+- Merchant signup.
+- Document upload.
+- KYC review.
+- Onboarding approvals.
+- Merchant activation.
+
+PHASE 3 — PAYMENT PROVIDER MANAGEMENT
+
+- Provider CRM.
+- Provider signup/onboarding.
+- Agreement repository.
+- Provider document management.
+- Sandbox credential references.
+- Provider integration status.
+- Merchant-provider mapping.
+
+PHASE 4 — PAYMENT OPERATIONS
+
+- Payment intents.
+- Transactions.
+- Payment attempts.
+- Provider adapters.
+- Sandbox routing.
+- Webhook events.
+- Failure analysis.
+
+PHASE 5 — FINANCIAL OPERATIONS
+
+- Refunds.
+- Settlements.
+- Reconciliation.
+- Disputes.
+- Chargebacks.
+- Revenue and commissions.
+
+PHASE 6 — ADVANCED OPERATIONS
+
+- Real-time monitoring.
+- Alerts.
+- Analytics.
+- Reporting.
+- Developer portal.
+- Audit controls.
+
+PHASE 7 — TESTING AND HARDENING
+
+- Security testing.
+- Tenant-isolation testing.
+- Workflow testing.
+- Payment lifecycle testing.
+- Data validation.
+- Responsive testing.
+- Accessibility.
+- Performance testing.
+- Documentation.
+
+==================================================
+27. ACCEPTANCE CRITERIA
+==================================================
+
+The first release must demonstrate a complete connected workflow.
+
+DEMO WORKFLOW A — MERCHANT
+
+1. Internal team creates a merchant lead.
+2. Merchant receives an invitation or uses a controlled signup flow.
+3. Merchant completes the business profile.
+4. Merchant uploads required documents.
+5. Onboarding team reviews the application.
+6. Missing documents are requested.
+7. Merchant resubmits documents.
+8. Reviewer approves the application.
+9. Commercials are assigned.
+10. Provider mapping is created.
+11. Sandbox integration is configured.
+12. Test transaction is executed.
+13. Merchant becomes active only after authorised approval.
+
+DEMO WORKFLOW B — PROVIDER
+
+1. Admin creates a payment provider record.
+2. Provider onboarding details are completed.
+3. Documents are uploaded.
+4. Commercial terms are entered.
+5. Technical documents are attached.
+6. Sandbox credentials are provisioned securely.
+7. Provider adapter is configured.
+8. Sandbox test is executed.
+9. Provider status is updated.
+10. Merchant-provider mapping is enabled.
+
+DEMO WORKFLOW C — PAYMENT
+
+1. Merchant initiates a sandbox payment.
+2. QUICKPAY creates the payment intent.
+3. Routing engine selects a provider.
+4. Provider adapter simulates a response.
+5. Payment attempt is recorded.
+6. Transaction status is updated.
+7. Webhook event is processed.
+8. Merchant sees the result.
+9. Refund can be simulated.
+10. Settlement can be simulated.
+11. Reconciliation can be performed.
+12. Revenue reporting is updated according to configured rules.
+
+DEMO WORKFLOW D — OPERATIONS
+
+1. Transaction failures appear in monitoring.
+2. Provider performance is updated.
+3. Alerts are triggered when configured thresholds are crossed.
+4. Operations team investigates.
+5. An exception is assigned.
+6. Resolution is documented.
+7. Audit history is retained.
+
+==================================================
+28. FINAL DELIVERY REQUIREMENTS
+==================================================
+
+Do not declare the project complete merely because the UI looks good.
+
+At the end provide:
+
+1. Complete application overview.
+2. All modules implemented.
+3. All routes.
+4. Database schema.
+5. User roles and permissions.
+6. Functional workflow inventory.
+7. Sandbox provider integrations.
+8. Transaction lifecycle demonstration.
+9. Document upload implementation.
+10. Automated test results.
+11. Security assessment.
+12. Known limitations.
+13. Deployment instructions.
+14. Production-readiness gaps.
+
+For each capability classify it as:
+
+- Fully implemented and tested.
+- Implemented with simulated data.
+- Partially implemented.
+- Planned.
+- Blocked by external integration or approval.
+
+Do not fabricate completed work.
+
+Start by inspecting the existing environment and producing the architecture and implementation plan. Then build the complete first-release platform in manageable, verifiable stages.
+
+Make sensible product and engineering decisions independently. Prioritise a working, secure, coherent product over superficial feature count.
+
+The end goal is to build QUICKPAY into a serious merchant-first payment technology operating system.

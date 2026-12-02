@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Isolated private user profile with email and role metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["demo_admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Merchant operating workspace (Acme Commerce / ACME-IND-001).",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "merchantId": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "country": { "type": "string", "enum": ["India"] },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "timezone": { "type": "string", "enum": ["Asia/Kolkata"] },
+        "mode": { "type": "string", "enum": ["DEMO"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "businessName", "merchantId", "country", "currency", "timezone", "mode", "createdAt", "updatedAt"]
+    },
+    "DemoWalletState": {
+      "title": "DemoWalletState",
+      "description": "Fictional INR test-money wallet aggregate stored in integer paise.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "balancePaise": { "type": "integer" },
+        "merchantTestLedgerPaise": { "type": "integer" },
+        "totalCreditsPaise": { "type": "integer" },
+        "totalDebitsPaise": { "type": "integer" },
+        "totalRefundsPaise": { "type": "integer" },
+        "txCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "balancePaise", "merchantTestLedgerPaise", "totalCreditsPaise", "totalDebitsPaise", "totalRefundsPaise", "txCount", "updatedAt"]
+    },
+    "WalletLedgerEntry": {
+      "title": "WalletLedgerEntry",
+      "description": "Append-only demo wallet credit, debit, refund, or reset ledger entry.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ledgerRef": { "type": "string", "minLength": 3, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entryType": { "type": "string", "enum": ["DEMO_CREDIT", "DEMO_DEBIT", "DEMO_REFUND_CREDIT", "DEMO_RESET"] },
+        "amountPaise": { "type": "integer" },
+        "balanceBeforePaise": { "type": "integer" },
+        "balanceAfterPaise": { "type": "integer" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "relatedPaymentRef": { "type": "string", "maxLength": 80 },
+        "idempotencyKey": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["COMPLETED", "REJECTED"] },
+        "actor": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ledgerRef", "entryType", "amountPaise", "balanceBeforePaise", "balanceAfterPaise", "description", "idempotencyKey", "status", "actor", "createdAt"]
+    },
+    "SimulatedPayment": {
+      "title": "SimulatedPayment",
+      "description": "Interactive sandbox payment transaction created inside Payment Sandbox.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idempotencyKey": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "qpTxnId": { "type": "string", "minLength": 3, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "amountPaise": { "type": "integer" },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "method": { "type": "string", "enum": ["UPI", "Credit Card", "Debit Card", "Net Banking", "Wallet"] },
+        "provider": { "type": "string", "enum": ["PayU", "Razorpay", "PhonePe", "Paytm", "Cashfree", "Pay10"] },
+        "fundingMode": { "type": "string", "enum": ["wallet", "provider_sim"] },
+        "status": { "type": "string", "enum": ["Successful", "Failed", "Pending", "Processing"] },
+        "settlementStatus": { "type": "string", "enum": ["Expected", "Processing", "Settled", "Not Applicable"] },
+        "description": { "type": "string", "maxLength": 240 },
+        "failureReason": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "idempotencyKey", "qpTxnId", "orderId", "customerName", "amountPaise", "currency", "method", "provider", "fundingMode", "status", "settlementStatus", "createdAt"]
+    },
+    "SimulatedRefund": {
+      "title": "SimulatedRefund",
+      "description": "Simulated full or partial refund referencing a sandbox payment.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "refundRef": { "type": "string", "minLength": 3, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "qpTxnId": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "amountPaise": { "type": "integer" },
+        "fundingMode": { "type": "string", "enum": ["wallet", "provider_sim"] },
+        "status": { "type": "string", "enum": ["Requested", "Processing", "Successful", "Failed"] },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "refundRef", "qpTxnId", "amountPaise", "fundingMode", "status", "reason", "createdAt"]
+    },
+    "AuditLogEvent": {
+      "title": "AuditLogEvent",
+      "description": "Append-only operational audit record.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventId": { "type": "string", "minLength": 3, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventType": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "actor": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "reference": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "beforeValue": { "type": "string", "maxLength": 200 },
+        "afterValue": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "eventId", "eventType", "actor", "reference", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Isolated private user profile with email and role."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Tenant-isolated merchant demo workspace."
+    },
+    "/workspaces/{workspaceId}/wallet/primary": {
+      "schema": { "$ref": "#/entities/DemoWalletState" },
+      "description": "Primary fictional INR test-money wallet aggregate."
+    },
+    "/workspaces/{workspaceId}/walletLedger/{entryId}": {
+      "schema": { "$ref": "#/entities/WalletLedgerEntry" },
+      "description": "Immutable demo wallet ledger entries."
+    },
+    "/workspaces/{workspaceId}/simulatedPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/SimulatedPayment" },
+      "description": "Simulated payment sandbox transactions."
+    },
+    "/workspaces/{workspaceId}/refunds/{refundId}": {
+      "schema": { "$ref": "#/entities/SimulatedRefund" },
+      "description": "Simulated refunds."
+    },
+    "/workspaces/{workspaceId}/auditLogs/{auditId}": {
+      "schema": { "$ref": "#/entities/AuditLogEvent" },
+      "description": "Append-only operational audit events."
+    }
+  }
+}

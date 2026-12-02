@@ -1,0 +1,8 @@
+{
+  "name": "QUICKPAY",
+  "description": "Intelligent Payments. Effortlessly. A merchant-first payment orchestration platform for connecting, routing, monitoring, and reconciling digital payments across providers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
